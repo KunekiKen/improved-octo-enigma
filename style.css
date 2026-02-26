@@ -1,0 +1,407 @@
+    .desktop {
+        display: block;
+    }
+    .mobile {
+        display: none;
+    }
+    p {
+        position: absolute;
+        right: 35%;
+        top: 35%;
+        font-size: 30px;
+        font-weight: 700;
+    }
+@media (max-width: 767px) {
+    .desktop {
+        display: none;
+    }
+    .mobile {
+        display: block;
+    }
+    body {
+        background: linear-gradient(to bottom, #DAF1DE, #8EB69B, #235347, #163832, #0b2b26, #051f20);
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+    body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(white 2px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.1;
+  z-index: -1;
+}
+.text-card {
+  max-width: 700px;
+  margin: 40px auto;
+  padding: 30px 50px;
+
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  border-radius: 25px;
+  border: 1px solid rgba(255,255,255,0.25);
+
+  box-shadow:
+    0 20px 60px rgba(0,0,0,0.4),
+    inset 0 0 40px rgba(255,255,255,0.1);
+}
+.text-card h1 {
+  margin: 0;
+  font-size: 24px;
+  text-align: center;
+  color: white;
+  letter-spacing: 1px;
+  line-height: 1.4;
+
+  text-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+.text-card p {
+  margin-top: 20px;
+  font-size: 20px;
+  text-align: center;
+  color: rgba(255,255,255,0.9);
+}
+
+    img {
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  transition: 0.4s ease;
+}
+
+img:hover {
+  transform: scale(1.05);
+}
+    .header-text {
+        position: absolute;
+        width: 100%;
+        height: 30%;
+        font-size: 24px;
+        text-align: center;
+        font-family: Andale Mono, monospace;
+        display: fixed;
+        text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+        z-index: 0;
+    }
+    .coachers {
+        display: none;
+    }
+    .coachers.active {
+        display: block;
+        margin-top: 100px;
+    }
+    .content {
+        opacity: 0;
+        pointer-events: none;
+        position: absolute;
+        width: 100%;
+    }
+
+    .content.active {
+        opacity: 1;
+        pointer-events: auto;
+        position: relative;
+    }
+
+    /* ===== Rubik-style viewer ===== */
+
+.mobile #viewer {
+    position: relative;
+    width: 90vw;
+    height: 90vw;
+    max-width: 380px;
+    max-height: 380px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+
+}
+
+/* общий стиль картинок */
+.mobile .cell {
+    position: absolute;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.35s ease;
+}
+
+.mobile .cell img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* центр — больше */
+.mobile .center {
+    width: 50%;
+    height: 50%;
+    z-index: 3;
+}
+
+/* стороны */
+.mobile .top {
+    width: 26%;
+    height: 26%;
+    transform: translateY(-120%);
+}
+
+.mobile .bottom {
+    width: 26%;
+    height: 26%;
+    transform: translateY(120%);
+}
+
+.mobile .left {
+    width: 26%;
+    height: 26%;
+    transform: translateX(-120%);
+}
+
+.mobile .right {
+    width: 26%;
+    height: 26%;
+    transform: translateX(120%);
+}
+.mobile #viewer {
+    cursor: grab;
+}
+
+.mobile #viewer:active {
+    cursor: grabbing;
+}
+/* расстояние от центра */
+.mobile .top {
+    transform: translateY(-160%);
+}
+
+.mobile .bottom {
+    transform: translateY(160%);
+}
+
+.mobile .left {
+    transform: translateX(-160%);
+}
+
+.mobile .right {
+    transform: translateX(160%);
+}
+.mobile .cell {
+    transition:
+        transform 0.45s cubic-bezier(.22,.61,.36,1),
+        opacity 0.45s ease;
+}
+.mobile .center {
+    filter: none;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+
+}
+/* важно: без filter */
+.mobile .top,
+.mobile .bottom,
+.mobile .left,
+.mobile .right {
+    filter: none;
+}
+/* слева → исчезает влево */
+.mobile .left {
+    opacity: 0.8;
+    mask-image: linear-gradient(to right, transparent 0%,black 55%);
+}
+
+/* справа → исчезает вправо */
+.mobile .right {
+    opacity: 0.8;
+    mask-image: linear-gradient(to left, transparent 0%, black 55%);
+}
+
+/* сверху → исчезает вверх */
+.mobile .top {
+    opacity: 0.8;
+    mask-image: linear-gradient(to bottom, transparent 0%, black 55%);
+}
+
+/* снизу → исчезает вниз */
+.mobile .bottom {
+    opacity: 0.8;
+    mask-image: linear-gradient(to top, transparent 0%, black 55%);
+}
+/* фаза ухода */
+.mobile #viewer.animating .center {
+    transform: scale(0.9);
+    opacity: 0;
+}
+
+/* остальные едут к центру */
+.mobile #viewer.animating .top {
+    transform: translateY(0) scale(1.15);
+    opacity: 1;
+}
+
+.mobile #viewer.animating .bottom {
+    transform: translateY(0) scale(1.15);
+    opacity: 1;
+}
+
+.mobile #viewer.animating .left {
+    transform: translateX(0) scale(1.15);
+    opacity: 1;
+}
+
+.mobile #viewer.animating .right {
+    transform: translateX(0) scale(1.15);
+    opacity: 1;
+}
+.backgroung-images {
+    position: absolute;
+    margin-top: 20px;
+    z-index: 1;
+}
+.backgroung-cake {
+    height: 100px;
+    width: 100px;
+    filter: blur(2px);
+    opacity: 0.8;
+}
+.backgroung-baloon {
+    height: 100px;
+    width: 100px;
+    filter: blur(2px);
+    opacity: 0.8;
+}
+.backgroung-cake1 {
+    height: 100px;
+    width: 100px;
+    margin-left: 70px;
+    filter: blur(2px);
+    opacity: 0.8;
+}
+
+
+
+.toast {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    z-index: 1000;
+    pointer-events: none;
+
+    font-size: 20px;
+    font-weight: 550;
+    color: #ffffff;
+    max-width: 85vw;
+    line-height: 1.25;
+
+    text-shadow: 0 3px 8px rgba(0,0,0,0.45);
+    -webkit-text-stroke: 0.4px #000;
+
+    animation-duration: 7.5s;
+    animation-fill-mode: forwards;
+}
+
+/* левая сторона */
+.toast.left {
+    left: 0;
+    bottom: 0;
+    animation-name: arcLeft;
+}
+
+/* правая сторона */
+.toast.right {
+    left: auto;
+    right: 0;
+    animation-name: arcRight;
+}
+
+@keyframes arcLeft {
+    0% {
+        transform: translate(-20px, 20px) rotate(-8deg);
+        opacity: 0;
+    }
+    25% { opacity: 1; }
+    60% {
+        transform: translate(160px, -140px) rotate(6deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(240px, 200px) rotate(14deg);
+        opacity: 0;
+    }
+}
+
+@keyframes arcRight {
+    0% {
+        transform: translate(20px, 20px) rotate(8deg);
+        opacity: 0;
+    }
+    25% { opacity: 1; }
+    60% {
+        transform: translate(-160px, -140px) rotate(-6deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-240px, 200px) rotate(-14deg);
+        opacity: 0;
+    }
+}
+.toast-toggle {
+    position: fixed;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100001;
+
+    padding: 8px 18px;
+    font-size: 18px;
+    font-weight: 600;
+
+    background: #000;
+    color: #fff;
+    border: 2px solid #fff;
+    border-radius: 20px;
+
+    cursor: pointer;
+}
+
+.toast-toggle:active {
+    transform: translateX(-50%) scale(0.95);
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.9);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+.lightbox img {
+  max-width: 95%;
+  max-height: 95%;
+  transition: transform 0.2s ease;
+  touch-action: none;
+}
+
+.mobile .top,
+.mobile .bottom,
+.mobile .left,
+.mobile .right {
+  pointer-events: none;
+}
+
+.mobile .center {
+  pointer-events: auto;
+}
+}

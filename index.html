@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link rel="icon" href="Znak.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+    <title>?????</title>
+</head>
+<div id="lightbox" class="lightbox">
+  <img id="lightboxImg">
+</div>
+<body>
+    <div class="desktop">
+        <p class="desktop-text">Лучше смотреть вертикально:)</p>
+    </div>
+    <div id="mobile" class="mobile">
+        <div class="text-card">
+            <h1>Пусть воспоминания будут с тобой всегда!</h1>
+        </div>
+            <div id="viewer">
+                <div id="horizontal"></div>
+                <div id="vertical"></div>
+            </div>
+
+            <script src="script.js"></script>
+
+            <button id="toggleToasts" class="toast-toggle">
+                Disable
+            </button>
+    </div>
+        <div id="toastLeft" class="toast-container left"></div>
+        <div id="toastRight" class="toast-container right"></div>
+
+
+    <script>
+let intervalId;
+let enabled = true;
+let pool = [];
+
+const originalMessages = [
+    "Пусть каждый день радует!",
+    "Желаю море улыбок!",
+    "Пусть счастье будет рядом!",
+    "Ярких эмоций и тепла!",
+    "Пусть удача не покидает!",
+    "Исполнения всех желаний!",
+    "Много радости каждый день!",
+    "Пусть всё задуманное сбудется!",
+    "Света, любви и гармонии!",
+    "Пусть жизнь будет яркой!",
+    "Новых побед и вдохновения!",
+    "Пусть сердце будет счастливым!",
+    "Улыбайся чаще!",
+    "Пусть каждый момент радует!",
+    "Тепла в душе и улыбок!",
+    "Пусть этот год будет особенным!",
+    "Много счастливых мгновений!",
+    "Пусть впереди ждёт только лучшее!",
+    "Счастья, здоровья и любви!",
+    "Пусть мечты ведут вперёд!"
+];
+
+let side = false;
+
+function refillPool() {
+    pool = [...originalMessages].sort(() => Math.random() - 0.5);
+}
+
+refillPool();
+
+function showToast() {
+    const mobileVisible = window.getComputedStyle(document.getElementById("mobile")).display !== "none";
+    if (!mobileVisible) return; // если не мобильная, ничего не делаем
+
+    if (pool.length === 0) refillPool();
+
+    const text = pool.pop();
+    const toast = document.createElement("div");
+
+    const isRight = side;
+    side = !side;
+
+    toast.className = "toast" + (isRight ? " right" : "");
+    toast.textContent = text;
+
+    toast.style.animationName = isRight ? "arcRight" : "arcLeft";
+
+    document.body.appendChild(toast);
+
+    setTimeout(() => toast.remove(), 6500);
+}
+
+function startToasts() {
+    stopToasts(); // на всякий случай очищаем старый интервал
+    showToast();
+    intervalId = setInterval(showToast, 4500);
+}
+
+function stopToasts() {
+    clearInterval(intervalId);
+    intervalId = null;
+    // удаляем все существующие тосты сразу
+    document.querySelectorAll(".toast").forEach(t => t.remove());
+}
+
+// кнопка включения/выключения
+const toggleBtn = document.getElementById("toggleToasts");
+toggleBtn.addEventListener("click", () => {
+    enabled = !enabled;
+
+    if (enabled) {
+        toggleBtn.textContent = "Disable";
+        startToasts();
+    } else {
+        toggleBtn.textContent = "Enable";
+        stopToasts();
+    }
+});
+
+// старт один раз после загрузки
+setTimeout(() => {
+    if (enabled) startToasts();
+}, 1200);
+
+// слушаем изменение размеров окна
+window.addEventListener("resize", () => {
+    const mobileVisible = window.getComputedStyle(document.getElementById("mobile")).display !== "none";
+
+    if (mobileVisible && enabled && !intervalId) {
+        startToasts(); // если вернулись на мобильную, запускаем тосты
+    } else if (!mobileVisible) {
+        stopToasts(); // если десктоп, останавливаем и удаляем все тосты
+    }
+});
+</script>
+
+</body>
+</html>
